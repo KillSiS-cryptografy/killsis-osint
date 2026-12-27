@@ -1,0 +1,567 @@
+{
+ "timeout": 8,
+ "workers": 24,
+ "user_agent": "Mozilla/5.0 (compatible; killsis-osint/1.0)",
+ "doh_url": "https://dns.google/resolve",
+ "crtsh_url": "https://crt.sh/?q=%25.{domain}&output=json",
+ "ip_geo_url": "http://ip-api.com/json/{ip}",
+ "gravatar_url": "https://www.gravatar.com/avatar/{hash}?d=404",
+ "whois_server": "whois.iana.org",
+ "whois_port": 43,
+ "cases_dir": "cases",
+ "max_body": 400000,
+ "port_scan_delay": 0.05,
+ "ai": {
+  "provider": "ollama",
+  "ollama_url": "http://localhost:11434",
+  "openai_url": "https://api.openai.com/v1",
+  "model": "killsis-osint",
+  "language": "ro",
+  "api_key_env": "OPENAI_API_KEY",
+  "temperature": 0.3
+ },
+ "sites": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/{u}"
+  },
+  {
+   "name": "GitLab",
+   "url": "https://gitlab.com/{u}"
+  },
+  {
+   "name": "Bitbucket",
+   "url": "https://bitbucket.org/{u}"
+  },
+  {
+   "name": "Instagram",
+   "url": "https://www.instagram.com/{u}/"
+  },
+  {
+   "name": "X",
+   "url": "https://x.com/{u}"
+  },
+  {
+   "name": "Facebook",
+   "url": "https://www.facebook.com/{u}"
+  },
+  {
+   "name": "TikTok",
+   "url": "https://www.tiktok.com/@{u}"
+  },
+  {
+   "name": "YouTube",
+   "url": "https://www.youtube.com/@{u}"
+  },
+  {
+   "name": "Twitch",
+   "url": "https://www.twitch.tv/{u}"
+  },
+  {
+   "name": "Reddit",
+   "url": "https://www.reddit.com/user/{u}"
+  },
+  {
+   "name": "Pinterest",
+   "url": "https://www.pinterest.com/{u}/"
+  },
+  {
+   "name": "Snapchat",
+   "url": "https://www.snapchat.com/add/{u}"
+  },
+  {
+   "name": "Telegram",
+   "url": "https://t.me/{u}"
+  },
+  {
+   "name": "Discord",
+   "url": "https://discord.com/users/{u}"
+  },
+  {
+   "name": "Steam",
+   "url": "https://steamcommunity.com/id/{u}"
+  },
+  {
+   "name": "Spotify",
+   "url": "https://open.spotify.com/user/{u}"
+  },
+  {
+   "name": "SoundCloud",
+   "url": "https://soundcloud.com/{u}"
+  },
+  {
+   "name": "Bandcamp",
+   "url": "https://{u}.bandcamp.com"
+  },
+  {
+   "name": "Medium",
+   "url": "https://medium.com/@{u}"
+  },
+  {
+   "name": "DevTo",
+   "url": "https://dev.to/{u}"
+  },
+  {
+   "name": "Hashnode",
+   "url": "https://hashnode.com/@{u}"
+  },
+  {
+   "name": "StackOverflow",
+   "url": "https://stackoverflow.com/users/{u}"
+  },
+  {
+   "name": "HackerNews",
+   "url": "https://news.ycombinator.com/user?id={u}"
+  },
+  {
+   "name": "Keybase",
+   "url": "https://keybase.io/{u}"
+  },
+  {
+   "name": "Patreon",
+   "url": "https://www.patreon.com/{u}"
+  },
+  {
+   "name": "Ko-fi",
+   "url": "https://ko-fi.com/{u}"
+  },
+  {
+   "name": "BuyMeACoffee",
+   "url": "https://buymeacoffee.com/{u}"
+  },
+  {
+   "name": "Linktree",
+   "url": "https://linktr.ee/{u}"
+  },
+  {
+   "name": "Behance",
+   "url": "https://www.behance.net/{u}"
+  },
+  {
+   "name": "Dribbble",
+   "url": "https://dribbble.com/{u}"
+  },
+  {
+   "name": "Flickr",
+   "url": "https://www.flickr.com/people/{u}"
+  },
+  {
+   "name": "500px",
+   "url": "https://500px.com/p/{u}"
+  },
+  {
+   "name": "Vimeo",
+   "url": "https://vimeo.com/{u}"
+  },
+  {
+   "name": "Dailymotion",
+   "url": "https://www.dailymotion.com/{u}"
+  },
+  {
+   "name": "Rumble",
+   "url": "https://rumble.com/user/{u}"
+  },
+  {
+   "name": "Odysee",
+   "url": "https://odysee.com/@{u}"
+  },
+  {
+   "name": "Mastodon",
+   "url": "https://mastodon.social/@{u}"
+  },
+  {
+   "name": "Bluesky",
+   "url": "https://bsky.app/profile/{u}"
+  },
+  {
+   "name": "Threads",
+   "url": "https://www.threads.net/@{u}"
+  },
+  {
+   "name": "VK",
+   "url": "https://vk.com/{u}"
+  },
+  {
+   "name": "OKru",
+   "url": "https://ok.ru/{u}"
+  },
+  {
+   "name": "Tumblr",
+   "url": "https://{u}.tumblr.com"
+  },
+  {
+   "name": "WordPress",
+   "url": "https://{u}.wordpress.com"
+  },
+  {
+   "name": "Blogger",
+   "url": "https://{u}.blogspot.com"
+  },
+  {
+   "name": "Substack",
+   "url": "https://{u}.substack.com"
+  },
+  {
+   "name": "Ghost",
+   "url": "https://{u}.ghost.io"
+  },
+  {
+   "name": "GitHubPages",
+   "url": "https://{u}.github.io"
+  },
+  {
+   "name": "GitLabPages",
+   "url": "https://{u}.gitlab.io"
+  },
+  {
+   "name": "Netlify",
+   "url": "https://{u}.netlify.app"
+  },
+  {
+   "name": "Vercel",
+   "url": "https://{u}.vercel.app"
+  },
+  {
+   "name": "Heroku",
+   "url": "https://{u}.herokuapp.com"
+  },
+  {
+   "name": "Replit",
+   "url": "https://replit.com/@{u}"
+  },
+  {
+   "name": "Codepen",
+   "url": "https://codepen.io/{u}"
+  },
+  {
+   "name": "JSFiddle",
+   "url": "https://jsfiddle.net/user/{u}"
+  },
+  {
+   "name": "Kaggle",
+   "url": "https://www.kaggle.com/{u}"
+  },
+  {
+   "name": "HuggingFace",
+   "url": "https://huggingface.co/{u}"
+  },
+  {
+   "name": "DockerHub",
+   "url": "https://hub.docker.com/u/{u}"
+  },
+  {
+   "name": "Npm",
+   "url": "https://www.npmjs.com/~{u}"
+  },
+  {
+   "name": "PyPI",
+   "url": "https://pypi.org/user/{u}/"
+  },
+  {
+   "name": "Crates",
+   "url": "https://crates.io/users/{u}"
+  },
+  {
+   "name": "LeetCode",
+   "url": "https://leetcode.com/{u}/"
+  },
+  {
+   "name": "Codeforces",
+   "url": "https://codeforces.com/profile/{u}"
+  },
+  {
+   "name": "HackerRank",
+   "url": "https://www.hackerrank.com/{u}"
+  },
+  {
+   "name": "TryHackMe",
+   "url": "https://tryhackme.com/p/{u}"
+  },
+  {
+   "name": "HackTheBox",
+   "url": "https://app.hackthebox.com/profile/{u}"
+  },
+  {
+   "name": "RootMe",
+   "url": "https://www.root-me.org/{u}"
+  },
+  {
+   "name": "ChessCom",
+   "url": "https://www.chess.com/member/{u}"
+  },
+  {
+   "name": "Lichess",
+   "url": "https://lichess.org/@/{u}"
+  },
+  {
+   "name": "Roblox",
+   "url": "https://www.roblox.com/users/profile?username={u}"
+  },
+  {
+   "name": "Minecraft",
+   "url": "https://namemc.com/profile/{u}"
+  },
+  {
+   "name": "Xbox",
+   "url": "https://xboxgamertag.com/search/{u}"
+  },
+  {
+   "name": "PSN",
+   "url": "https://psnprofiles.com/{u}"
+  },
+  {
+   "name": "EpicGames",
+   "url": "https://store.epicgames.com/u/{u}"
+  },
+  {
+   "name": "Etsy",
+   "url": "https://www.etsy.com/shop/{u}"
+  },
+  {
+   "name": "eBay",
+   "url": "https://www.ebay.com/usr/{u}"
+  },
+  {
+   "name": "Amazon",
+   "url": "https://www.amazon.com/gp/profile/amzn1.account.{u}"
+  },
+  {
+   "name": "Goodreads",
+   "url": "https://www.goodreads.com/{u}"
+  },
+  {
+   "name": "Letterboxd",
+   "url": "https://letterboxd.com/{u}/"
+  },
+  {
+   "name": "Trakt",
+   "url": "https://trakt.tv/users/{u}"
+  },
+  {
+   "name": "MyAnimeList",
+   "url": "https://myanimelist.net/profile/{u}"
+  },
+  {
+   "name": "AniList",
+   "url": "https://anilist.co/user/{u}"
+  },
+  {
+   "name": "LastFm",
+   "url": "https://www.last.fm/user/{u}"
+  },
+  {
+   "name": "Genius",
+   "url": "https://genius.com/{u}"
+  },
+  {
+   "name": "BandLab",
+   "url": "https://www.bandlab.com/{u}"
+  },
+  {
+   "name": "Audius",
+   "url": "https://audius.co/{u}"
+  },
+  {
+   "name": "Mixcloud",
+   "url": "https://www.mixcloud.com/{u}/"
+  },
+  {
+   "name": "DeviantArt",
+   "url": "https://www.deviantart.com/{u}"
+  },
+  {
+   "name": "ArtStation",
+   "url": "https://www.artstation.com/{u}"
+  },
+  {
+   "name": "Pixiv",
+   "url": "https://www.pixiv.net/en/users/{u}"
+  },
+  {
+   "name": "Wattpad",
+   "url": "https://www.wattpad.com/user/{u}"
+  },
+  {
+   "name": "ArchiveOrg",
+   "url": "https://archive.org/details/@{u}"
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/User:{u}"
+  },
+  {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/user/{u}"
+  },
+  {
+   "name": "Gravatar",
+   "url": "https://gravatar.com/{u}"
+  },
+  {
+   "name": "AboutMe",
+   "url": "https://about.me/{u}"
+  },
+  {
+   "name": "Carrd",
+   "url": "https://{u}.carrd.co"
+  },
+  {
+   "name": "Strava",
+   "url": "https://www.strava.com/athletes/{u}"
+  },
+  {
+   "name": "Duolingo",
+   "url": "https://www.duolingo.com/profile/{u}"
+  },
+  {
+   "name": "Quizlet",
+   "url": "https://quizlet.com/{u}"
+  },
+  {
+   "name": "Slideshare",
+   "url": "https://www.slideshare.net/{u}"
+  },
+  {
+   "name": "Scribd",
+   "url": "https://www.scribd.com/{u}"
+  },
+  {
+   "name": "Issuu",
+   "url": "https://issuu.com/{u}"
+  },
+  {
+   "name": "Fiverr",
+   "url": "https://www.fiverr.com/{u}"
+  },
+  {
+   "name": "Upwork",
+   "url": "https://www.upwork.com/freelancers/{u}"
+  },
+  {
+   "name": "Freelancer",
+   "url": "https://www.freelancer.com/u/{u}"
+  },
+  {
+   "name": "ProductHunt",
+   "url": "https://www.producthunt.com/@{u}"
+  },
+  {
+   "name": "IndieHackers",
+   "url": "https://www.indiehackers.com/{u}"
+  },
+  {
+   "name": "AngelList",
+   "url": "https://angel.co/u/{u}"
+  },
+  {
+   "name": "Crunchbase",
+   "url": "https://www.crunchbase.com/person/{u}"
+  },
+  {
+   "name": "Xing",
+   "url": "https://www.xing.com/profile/{u}"
+  },
+  {
+   "name": "ResearchGate",
+   "url": "https://www.researchgate.net/profile/{u}"
+  },
+  {
+   "name": "Academia",
+   "url": "https://independent.academia.edu/{u}"
+  },
+  {
+   "name": "ORCID",
+   "url": "https://orcid.org/{u}"
+  },
+  {
+   "name": "TwitchTracker",
+   "url": "https://twitchtracker.com/{u}"
+  },
+  {
+   "name": "Kick",
+   "url": "https://kick.com/{u}"
+  },
+  {
+   "name": "Bitchute",
+   "url": "https://www.bitchute.com/channel/{u}"
+  },
+  {
+   "name": "Gab",
+   "url": "https://gab.com/{u}"
+  },
+  {
+   "name": "Gettr",
+   "url": "https://gettr.com/user/{u}"
+  },
+  {
+   "name": "TruthSocial",
+   "url": "https://truthsocial.com/@{u}"
+  },
+  {
+   "name": "MeWe",
+   "url": "https://mewe.com/i/{u}"
+  },
+  {
+   "name": "Minds",
+   "url": "https://www.minds.com/{u}"
+  },
+  {
+   "name": "Locals",
+   "url": "https://{u}.locals.com"
+  },
+  {
+   "name": "Rokfin",
+   "url": "https://rokfin.com/{u}"
+  },
+  {
+   "name": "OnlyFans",
+   "url": "https://onlyfans.com/{u}"
+  },
+  {
+   "name": "Fansly",
+   "url": "https://fansly.com/{u}"
+  },
+  {
+   "name": "ManyVids",
+   "url": "https://www.manyvids.com/Profile/{u}"
+  },
+  {
+   "name": "Chaturbate",
+   "url": "https://chaturbate.com/{u}"
+  },
+  {
+   "name": "Periscope",
+   "url": "https://www.pscp.tv/{u}"
+  },
+  {
+   "name": "Clubhouse",
+   "url": "https://www.clubhouse.com/@{u}"
+  }
+ ],
+ "common_ports": [
+  21,
+  22,
+  23,
+  25,
+  53,
+  80,
+  110,
+  111,
+  135,
+  139,
+  143,
+  443,
+  445,
+  993,
+  995,
+  1723,
+  3306,
+  3389,
+  5432,
+  5900,
+  6379,
+  8080,
+  8443,
+  27017
+ ]
+}
